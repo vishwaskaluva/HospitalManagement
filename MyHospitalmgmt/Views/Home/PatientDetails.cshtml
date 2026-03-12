@@ -1,0 +1,76 @@
+@using System.Linq
+@model PatientDetailsViewModel
+
+@{
+    ViewData["Title"] = "PatientDetails";
+    var youngestAge = Model.Patients.Any() ? Model.Patients.Min(item => item.Age) : 0;
+    var oldestAge = Model.Patients.Any() ? Model.Patients.Max(item => item.Age) : 0;
+}
+
+<div class="dashboard-card">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+        <div>
+            <h1 class="mb-2">PatientDetails</h1>
+            <p class="mb-0">Search patient records by ID, name, or phone and review age-based details in one table.</p>
+        </div>
+        <span class="badge rounded-pill text-bg-primary px-3 py-2">@Model.Patients.Count record(s)</span>
+    </div>
+
+    <form asp-action="PatientDetails" method="get" class="row g-3 filter-panel">
+        <div class="col-md-6 col-lg-5">
+            <label class="form-label">Search patient</label>
+            <input name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="ID, name, or phone" />
+        </div>
+        <div class="col-md-3 col-lg-2">
+            <label class="form-label">Min age</label>
+            <input name="minAge" value="@Model.MinAge" type="number" min="0" class="form-control" />
+        </div>
+        <div class="col-md-3 col-lg-2">
+            <label class="form-label">Max age</label>
+            <input name="maxAge" value="@Model.MaxAge" type="number" min="0" class="form-control" />
+        </div>
+        <div class="col-lg-3 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
+            <a asp-action="PatientDetails" class="btn btn-outline-secondary w-100">Clear</a>
+        </div>
+    </form>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Visible Records</strong><br />@Model.Patients.Count</div></div>
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Youngest Age</strong><br />@(Model.Patients.Any() ? $"{youngestAge} years" : "N/A")</div></div>
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Oldest Age</strong><br />@(Model.Patients.Any() ? $"{oldestAge} years" : "N/A")</div></div>
+    </div>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Patients.Any())
+                {
+                    @foreach (var item in Model.Patients)
+                    {
+                        <tr>
+                            <td>@item.PatientId</td>
+                            <td>@item.FirstName @item.LastName</td>
+                            <td>@item.Age</td>
+                            <td>@item.Phone</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">No patients matched the current filters.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

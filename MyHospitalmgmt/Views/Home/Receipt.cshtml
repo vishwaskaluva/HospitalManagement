@@ -1,0 +1,99 @@
+@model ReceiptViewModel
+
+@{
+    ViewData["Title"] = "Receipt";
+}
+
+<div class="dashboard-card">
+    <h1 class="mb-3">Receipt</h1>
+    <p class="mb-4">Review issued receipts, payment confirmations, and recent billing acknowledgements.</p>
+
+    <form asp-action="Receipt" method="get" class="row g-3 filter-panel">
+        <div class="col-md-4">
+            <label class="form-label">Patient name</label>
+            <input name="patientName" value="@Model.PatientName" class="form-control" placeholder="Search patient" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Department</label>
+            <input name="department" value="@Model.Department" class="form-control" placeholder="Search department" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Status</label>
+            <input name="status" value="@Model.Status" class="form-control" placeholder="Paid or Pending" />
+        </div>
+        <div class="col-12 d-flex gap-2 justify-content-end">
+            <button type="submit" class="btn btn-primary">Apply Filter</button>
+            <a asp-action="Receipt" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
+
+    <div class="row g-3 mt-1">
+        <div class="col-md-3"><div class="app-hero h-100"><strong>Filtered Receipts</strong><br />@Model.ResultCount</div></div>
+        <div class="col-md-3"><div class="app-hero h-100"><strong>Paid Receipts</strong><br />@Model.PaidCount</div></div>
+        <div class="col-md-3"><div class="app-hero h-100"><strong>Pending Receipts</strong><br />@Model.PendingCount</div></div>
+        <div class="col-md-3"><div class="app-hero h-100"><strong>Filtered Total</strong><br />@Model.TotalAmount.ToString("C")</div></div>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mt-3">
+        <p class="text-muted mb-0">Latest visible receipt: <strong>@Model.LatestReceiptNumber</strong></p>
+        <span class="badge rounded-pill text-bg-success px-3 py-2">WhatsApp linked: @Model.WhatsAppDisplayNumber</span>
+    </div>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Receipt No</th>
+                    <th>Patient Name</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>WhatsApp</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Receipts.Any())
+                {
+                    @foreach (var receipt in Model.Receipts)
+                    {
+                        var receiptMessage = System.Uri.EscapeDataString(string.Join("\n", new[]
+                        {
+                            "Prameela Memorial Hospital Receipt",
+                            $"Receipt No: {receipt.ReceiptNumber}",
+                            $"Patient Name: {receipt.PatientName}",
+                            $"Department: {receipt.Department}",
+                            $"Date: {receipt.PaymentDate:dd MMM yyyy}",
+                            $"Amount: ₹{receipt.Amount:N2}",
+                            $"Status: {receipt.Status}"
+                        }));
+
+                        <tr>
+                            <td>@receipt.ReceiptNumber</td>
+                            <td>@receipt.PatientName</td>
+                            <td>@receipt.Department</td>
+                            <td>@receipt.PaymentDate.ToString("dd MMM yyyy")</td>
+                            <td>@receipt.Amount.ToString("C")</td>
+                            <td>
+                                <span class="status-pill @(receipt.Status.Equals("Paid", StringComparison.OrdinalIgnoreCase) ? "status-pill-success" : "status-pill-warning")">
+                                    @receipt.Status
+                                </span>
+                            </td>
+                            <td>
+                                <a class="btn btn-success btn-sm" href="https://wa.me/@Model.WhatsAppNumber?text=@receiptMessage" target="_blank" rel="noopener noreferrer">
+                                    Send Details
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No receipts matched the current filters.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

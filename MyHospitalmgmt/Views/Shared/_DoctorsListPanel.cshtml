@@ -1,0 +1,25 @@
+@{
+    var doctors = new[]
+    {
+        new { Name = "Dr. Anjali Menon", Specialty = "Cardiology", Availability = "9:00 AM - 1:00 PM" },
+        new { Name = "Dr. Rahul Varma", Specialty = "Orthopedics", Availability = "10:30 AM - 4:30 PM" },
+        new { Name = "Dr. Sneha Iyer", Specialty = "Neurology", Availability = "11:00 AM - 3:00 PM" },
+        new { Name = "Dr. Joseph Mathew", Specialty = "General Medicine", Availability = "24/7 On Call" }
+    };
+}
+
+<div class="dashboard-card h-100">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Doctors list</h3>
+        <span class="badge rounded-pill text-bg-primary">@doctors.Length on duty</span>
+    </div>
+    <ul class="dashboard-list mb-0">
+        @foreach (var doctor in doctors)
+        {
+            <li>
+                <strong>@doctor.Name</strong><br />
+                <span class="text-muted">@doctor.Specialty · @doctor.Availability</span>
+            </li>
+        }
+    </ul>
+</div>

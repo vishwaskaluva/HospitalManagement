@@ -1,0 +1,141 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="app-hero text-center mb-4">
+    <h1 class="display-5 fw-bold mb-2">Welcome to Prameela Memorial Hospital</h1>
+    <p class="lead mb-0">Track patient details, receipts, reporting, and financial activity from a single hospital dashboard.</p>
+</section>
+
+<section class="dashboard-card mb-4">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-4">
+        <div>
+            <h2 class="mb-1">Hospital highlights</h2>
+            <p class="text-muted mb-0">A colorful visual overview of emergency care, diagnostics, and patient support services.</p>
+        </div>
+        <span class="badge rounded-pill text-bg-primary px-3 py-2">24/7 Care</span>
+    </div>
+
+    <div class="row g-4 visual-gallery">
+        <div class="col-md-4">
+            <div class="visual-card emergency-visual">
+                <svg viewBox="0 0 320 220" class="visual-art" role="img" aria-label="Emergency care illustration">
+                    <defs>
+                        <linearGradient id="emergencySky" x1="0%" x2="100%" y1="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ff8a65" />
+                            <stop offset="100%" stop-color="#ffca28" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="320" height="220" rx="28" fill="url(#emergencySky)" />
+                    <circle cx="258" cy="58" r="28" fill="#fff3e0" opacity="0.95" />
+                    <rect x="54" y="88" width="150" height="88" rx="18" fill="#ffffff" opacity="0.95" />
+                    <rect x="100" y="52" width="58" height="44" rx="12" fill="#ef5350" />
+                    <rect x="121" y="60" width="16" height="28" rx="4" fill="#ffffff" />
+                    <rect x="114" y="67" width="30" height="14" rx="4" fill="#ffffff" />
+                    <rect x="220" y="120" width="52" height="18" rx="9" fill="#ffffff" opacity="0.8" />
+                    <rect x="214" y="152" width="64" height="18" rx="9" fill="#ffffff" opacity="0.7" />
+                </svg>
+                <div class="visual-caption">
+                    <h3>Emergency Care</h3>
+                    <p>Rapid triage, ambulance response, and critical support available around the clock.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="visual-card diagnostics-visual">
+                <svg viewBox="0 0 320 220" class="visual-art" role="img" aria-label="Diagnostic lab illustration">
+                    <defs>
+                        <linearGradient id="diagnosticGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+                            <stop offset="0%" stop-color="#4fc3f7" />
+                            <stop offset="100%" stop-color="#7e57c2" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="320" height="220" rx="28" fill="url(#diagnosticGlow)" />
+                    <rect x="58" y="56" width="204" height="116" rx="22" fill="#f8fbff" opacity="0.96" />
+                    <circle cx="108" cy="112" r="22" fill="#80deea" />
+                    <rect x="144" y="88" width="82" height="16" rx="8" fill="#5c6bc0" opacity="0.8" />
+                    <rect x="144" y="118" width="60" height="12" rx="6" fill="#90caf9" />
+                    <rect x="88" y="162" width="146" height="10" rx="5" fill="#b39ddb" opacity="0.7" />
+                    <path d="M92 84 C110 54, 146 54, 164 84" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round" />
+                </svg>
+                <div class="visual-caption">
+                    <h3>Diagnostic Services</h3>
+                    <p>Advanced MRI, CT, ultrasound, and laboratory services with fast reporting.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="visual-card care-visual">
+                <svg viewBox="0 0 320 220" class="visual-art" role="img" aria-label="Patient care illustration">
+                    <defs>
+                        <linearGradient id="careLight" x1="0%" x2="100%" y1="0%" y2="100%">
+                            <stop offset="0%" stop-color="#66bb6a" />
+                            <stop offset="100%" stop-color="#26c6da" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="320" height="220" rx="28" fill="url(#careLight)" />
+                    <circle cx="112" cy="94" r="36" fill="#ffffff" opacity="0.93" />
+                    <circle cx="196" cy="94" r="36" fill="#ffffff" opacity="0.93" />
+                    <path d="M112 152 C136 122, 172 122, 196 152" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round" />
+                    <path d="M146 82 C146 60, 174 60, 174 82 C174 112, 146 122, 146 122 C146 122, 118 112, 118 82 C118 60, 146 60, 146 82 Z" fill="#ef5350" opacity="0.95" />
+                </svg>
+                <div class="visual-caption">
+                    <h3>Patient Support</h3>
+                    <p>Comfort-focused wards, specialist consultations, and compassionate nursing support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 justify-content-center">
+    <div class="col-md-6 col-xl-5">
+        <div class="dashboard-card h-100">
+            <h3>Recent trasactions</h3>
+            <ul class="dashboard-list mb-0">
+                <li>Patient check-in completed for Ward A</li>
+                <li>Receipt generated for consultation payment</li>
+                <li>Discharge summary updated for Room 204</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-5">
+        <div class="dashboard-card h-100">
+            <h3>Itemwise summary</h3>
+            <ul class="dashboard-list mb-0">
+                <li>OPD registrations today: 46</li>
+                <li>In-patient admissions: 12</li>
+                <li>Lab requests pending: 8</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-5">
+        <div class="dashboard-card h-100">
+            <h3>Pending bills</h3>
+            <ul class="dashboard-list mb-0">
+                <li>Room 118 - ₹480.00</li>
+                <li>Room 204 - ₹1,125.00</li>
+                <li>Emergency Desk - ₹320.00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-5">
+        <div class="dashboard-card h-100">
+            <h3>Payments</h3>
+            <ul class="dashboard-list mb-0">
+                <li>Cash collected today: ₹2,460.00</li>
+                <li>Card payments processed: 19</li>
+                <li>Insurance claims submitted: 6</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 justify-content-center mt-1">
+    <div class="col-md-6 col-xl-5">
+        <partial name="_DoctorsListPanel" />
+    </div>
+    <div class="col-md-6 col-xl-5">
+        <partial name="_DiagnosticServicesPanel" />
+    </div>
+</section>

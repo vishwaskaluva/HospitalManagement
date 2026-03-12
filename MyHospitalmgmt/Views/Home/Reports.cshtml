@@ -1,0 +1,48 @@
+@model IEnumerable<ReportSummary>
+
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="dashboard-card">
+    <h1 class="mb-3">Reports</h1>
+    <p class="mb-4">Access hospital summaries for patient activity, receipts, pending bills, and payment performance.</p>
+    <div class="row g-3">
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Daily Report</strong><br />Ready</div></div>
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Billing Report</strong><br />Updated hourly</div></div>
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Payment Report</strong><br />2 exports pending</div></div>
+    </div>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Report Name</th>
+                    <th>Period</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var report in Model)
+                {
+                    <tr>
+                        <td>@report.ReportName</td>
+                        <td>@report.Period</td>
+                        <td>@report.Value</td>
+                        <td>@report.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <partial name="_DoctorsListPanel" />
+        </div>
+        <div class="col-lg-6">
+            <partial name="_DiagnosticServicesPanel" />
+        </div>
+    </div>
+</div>

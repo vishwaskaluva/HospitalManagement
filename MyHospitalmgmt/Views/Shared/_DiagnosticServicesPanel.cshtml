@@ -1,0 +1,25 @@
+@{
+    var services = new[]
+    {
+        new { Name = "MRI Scan", Availability = "Available 24/7" },
+        new { Name = "CT Scan", Availability = "6:00 AM - 10:00 PM" },
+        new { Name = "Blood Test", Availability = "Sample collection till 8:00 PM" },
+        new { Name = "Ultrasound", Availability = "By appointment" }
+    };
+}
+
+<div class="dashboard-card h-100">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Diagnostic services</h3>
+        <span class="badge rounded-pill text-bg-success">@services.Length available</span>
+    </div>
+    <ul class="dashboard-list mb-0">
+        @foreach (var service in services)
+        {
+            <li>
+                <strong>@service.Name</strong><br />
+                <span class="text-muted">@service.Availability</span>
+            </li>
+        }
+    </ul>
+</div>

@@ -1,0 +1,138 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: #f4f8ff;
+  color: #1c3556;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.menu-button {
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.app-hero {
+  background: linear-gradient(135deg, #e3f0ff, #ffffff);
+  border: 1px solid #d5e6ff;
+  border-radius: 1rem;
+  padding: 2.5rem 1.5rem;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #d5e6ff;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(28, 53, 86, 0.08);
+  padding: 1.5rem;
+}
+
+.dashboard-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.filter-panel {
+  background: #f8fbff;
+  border: 1px solid #d5e6ff;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+}
+
+.status-pill-success {
+  background: #dff7e8;
+  color: #166534;
+}
+
+.status-pill-warning {
+  background: #fff4d6;
+  color: #9a6700;
+}
+
+.dashboard-list {
+  padding-left: 1.25rem;
+}
+
+.dashboard-list li {
+  margin-bottom: 0.75rem;
+}
+
+.visual-gallery {
+  align-items: stretch;
+}
+
+.visual-card {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #d5e6ff;
+  box-shadow: 0 0.75rem 1.5rem rgba(28, 53, 86, 0.1);
+}
+
+.visual-art {
+  display: block;
+  width: 100%;
+  height: 220px;
+}
+
+.visual-caption {
+  padding: 1.25rem;
+}
+
+.visual-caption h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.visual-caption p {
+  margin-bottom: 0;
+  color: #4b6485;
+}
+
+.emergency-visual,
+.diagnostics-visual,
+.care-visual {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.emergency-visual:hover,
+.diagnostics-visual:hover,
+.care-visual:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(28, 53, 86, 0.16);
+}

@@ -1,0 +1,60 @@
+@model PatientSearchViewModel
+
+@{
+    ViewData["Title"] = "PatientSearch";
+}
+
+<div class="dashboard-card">
+    <h1 class="mb-3">Patient Search</h1>
+    <p class="mb-4">Find patients by name, review their visit activity, and access the latest record details.</p>
+
+    <form asp-action="PatientSearch" method="get" class="row g-3 filter-panel">
+        <div class="col-md-8 col-lg-9">
+            <label class="form-label">Search by patient name or phone</label>
+            <input name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Enter patient name or phone" />
+        </div>
+        <div class="col-md-4 col-lg-3 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+            <a asp-action="PatientSearch" class="btn btn-outline-secondary w-100">Clear</a>
+        </div>
+    </form>
+
+    <div class="row g-3">
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Searches Today</strong><br />63</div></div>
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Current Search</strong><br />@(string.IsNullOrWhiteSpace(Model.SearchTerm) ? "All patients" : Model.SearchTerm)</div></div>
+        <div class="col-md-4"><div class="app-hero h-100"><strong>Matching Records</strong><br />@Model.Patients.Count</div></div>
+    </div>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Age</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Patients.Any())
+                {
+                    @foreach (var patient in Model.Patients)
+                    {
+                        <tr>
+                            <td>@patient.PatientId</td>
+                            <td>@patient.FirstName @patient.LastName</td>
+                            <td>@patient.Age</td>
+                            <td>@patient.Phone</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">No patients matched the search input.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
